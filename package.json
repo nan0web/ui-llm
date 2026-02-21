@@ -1,6 +1,6 @@
 {
 	"name": "@nan0web/ui-llm",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "LLM Protocol layer for NaN•Web — Sessions, Drivers, Models, Streaming. One Logic — Many UI.",
 	"main": "./src/index.js",
 	"types": "./types/index.d.ts",
@@ -13,6 +13,7 @@
 	},
 	"files": [
 		"src/**/*.js",
+		"src/**/*.json",
 		"!src/**/*.test.js",
 		"types/**/*.d.ts",
 		"README.md",
