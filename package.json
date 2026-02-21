@@ -1,0 +1,76 @@
+{
+	"name": "@nan0web/ui-llm",
+	"version": "1.0.0",
+	"description": "LLM Protocol layer for NaN•Web — Sessions, Drivers, Models, Streaming. One Logic — Many UI.",
+	"main": "./src/index.js",
+	"types": "./types/index.d.ts",
+	"type": "module",
+	"exports": {
+		".": {
+			"import": "./src/index.js",
+			"types": "./types/index.d.ts"
+		}
+	},
+	"files": [
+		"src/**/*.js",
+		"!src/**/*.test.js",
+		"types/**/*.d.ts",
+		"README.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"build": "tsc",
+		"test": "node --test --test-timeout=3333 \"src/**/*.test.js\"",
+		"test:docs": "node --test src/README.md.js",
+		"test:release": "node --test \"src/test/releases/**/*.test.js\"",
+		"release:spec": "node --test \"releases/**/*.spec.js\"",
+		"test:all": "npm run test && npm run test:docs && npm run build && npm run knip && npm run audit",
+		"knip": "knip --production",
+		"audit": "pnpm audit --prod || true",
+		"prepublishOnly": "npm test",
+		"precommit": "npm test",
+		"prepush": "npm test",
+		"prepare": "husky"
+	},
+	"keywords": [
+		"llm",
+		"chat",
+		"ai",
+		"session",
+		"streaming",
+		"cerebras",
+		"openai",
+		"huggingface",
+		"driver",
+		"protocol"
+	],
+	"author": "ЯRаСлав (YaRaSLove) <support@yaro.page>",
+	"license": "ISC",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/nan0web/ui-llm.git"
+	},
+	"homepage": "https://github.com/nan0web/ui-llm#readme",
+	"devDependencies": {
+		"@nan0web/co": "^2.0.0",
+		"@nan0web/db": "^1.2.2",
+		"@nan0web/db-fs": "^1.1.1",
+		"@nan0web/event": "^1.0.1",
+		"@nan0web/http": "^1.0.1",
+		"@nan0web/http-node": "^1.0.1",
+		"@nan0web/types": "^1.2.0",
+		"knip": "^5.85.0",
+		"typescript": "^5.0.0"
+	},
+	"dependencies": {
+		"@cerebras/cerebras_cloud_sdk": "^1.46.0",
+		"@huggingface/inference": "^4.7.1",
+		"@huggingface/transformers": "^3.7.2",
+		"@nan0web/ai": "^1.0.0",
+		"gpt-tokenizer": "^3.0.1",
+		"openai": "^5.15.0"
+	}
+}

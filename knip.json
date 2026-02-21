@@ -1,0 +1,32 @@
+{
+	"entry": ["src/index.js", "src/**/*.js", "types/**/*.d.ts"],
+	"ignore": [
+		"play/**/*.js",
+		"releases/**/*.js",
+		"types/**/*.js",
+		"src/README.md.js",
+		"src/**/*.test.js",
+		"src/Driver/Cerebras/example.js",
+		"src/Driver/HuggingFace/bin/download.js",
+		"src/Driver/HuggingFace/OwnDriver.js",
+		"src/Driver/HuggingFace/Models/mappings.js",
+		"src/Driver/LMStudio/models.js",
+		"src/Driver/OpenAI/models.bin.js",
+		"src/InputAdapter.js",
+		"src/Stream/chunks.js",
+		"src/Stream/EventData.sample.js"
+	],
+	"ignoreDependencies": [
+		"husky",
+		"@types/node",
+		"ai",
+		"nanoweb-fs",
+		"@cerebras/cerebras_cloud_sdk",
+		"@huggingface/inference",
+		"@huggingface/transformers",
+		"@nan0web/ai",
+		"gpt-tokenizer",
+		"openai"
+	],
+	"ignoreExportsUsedInFile": true
+}
